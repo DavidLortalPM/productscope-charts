@@ -31,13 +31,14 @@
     "smoke": "node scripts/smoke.mjs",
     "check": "node scripts/check.mjs && node scripts/build-docs.mjs --check && node scripts/smoke.mjs",
     "build:dry-run": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "verify": "npm run check && npm run build:dry-run && npm audit --omit=dev --audit-level=high && npm audit --audit-level=critical",
     "deploy:productscope": "wrangler deploy --profile productscope"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "wrangler": "4.151.3"
+    "wrangler": "4.171.0"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   }
 }

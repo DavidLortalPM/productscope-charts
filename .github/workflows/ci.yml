@@ -1,25 +1,33 @@
+# Checks only: no secrets, read-only token, never deploys.
 name: CI
 
+# No paths-ignore on pull requests: the checks read the Markdown too, and a check that
+# branch protection may require has to report on every pull request.
 on:
   push:
     branches: [main]
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
-  check:
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          node-version: 22
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      # Counts in the copy, changelog and manifests agree; generated docs are current; every page of the Worker responds
-      # with a strict Content-Security-Policy.
-      - run: npm run check
-      # Bundle the Worker the way a deploy would, without deploying.
-      - run: npm run build:dry-run
+      - run: npm ci --no-fund --no-audit
+      # Counts, generated docs, a smoke test of every route, a dry-run bundle of the Worker
+      # and the dependency audit: the same one command used on a laptop.
+      - run: npm run verify

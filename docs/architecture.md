@@ -32,7 +32,7 @@ npm run check          # consistency checks + docs are current + smoke test of e
 npm run build:dry-run  # bundle the Worker the way a deploy would, without deploying
 ```
 
-CI runs `npm run check` and `npm run build:dry-run` on every push and pull request.
+CI runs `npm run verify` (`check`, `build:dry-run` and the dependency audit) on pull requests and pushes to `main`.
 
 ## Adding a chart
 

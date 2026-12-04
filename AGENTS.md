@@ -11,16 +11,17 @@ Follow the Product Scope Coding Standard and Deployment Standard: https://github
 ## Commands
 | Task | Command |
 |---|---|
-| Install | `npm ci` (Node 20 or later; CI uses 22) |
+| Install | `npm ci` (Node 22.12 or later; CI uses 22) |
 | Run locally | `npm run dev` (http://127.0.0.1:8787, no login needed) |
-| Check everything | `npm run check` (consistency checks, generated docs current, smoke test of every route) |
+| Check everything | `npm run verify` (`check`, `build:dry-run` and the dependency audit). GitHub runs the same command on pull requests and `main` |
+| Consistency checks, generated docs and routes only | `npm run check` |
 | Regenerate the generated docs | `npm run docs` (`npm run docs:check` only checks) |
 | Smoke test only | `npm run smoke` |
 | Bundle the Worker without deploying | `npm run build:dry-run` |
 | Release to production | `npm run deploy:productscope` (David only, see below) |
 | Lint / type check | none exists (see Exceptions) |
 
-There is no script called `verify`; `npm run check` is the equivalent. Run it before saying any task is done and report its real result. Never claim success without it.
+Run `npm run verify` before saying any task is done and report its real result. Never claim success without it.
 
 ## Deploy and rollback
 Tier B (public app, no sensitive data, no accounts). Today David deploys by hand from his own computer with `npm run deploy:productscope` (`wrangler deploy --profile productscope`). Never run a bare `wrangler deploy` here: the default wrangler login on David's machine is a different account. Never deploy, push, tag or create a release without explicit approval.
@@ -57,14 +58,14 @@ No personal data. Demo data is seeded random numbers generated in the browser. N
 ## Exceptions to the standard
 | Rule | Why | Owner | Review |
 |---|---|---|---|
-| No `verify` script name; `npm run check` is used | Existing name, documented in CONTRIBUTING and the PR template | David | Add a `verify` alias if wanted |
 | No linter, formatter or type checker | None set up; TypeScript is not checked by `tsc` (repo audit: "partial") | David | Add ESLint, Prettier and a typecheck |
 | Deploys from David's computer, not Workers Builds | Existing setup; the standard's target is Workers Builds | David | Decide, or archive: it duplicates `product-scope-resources` |
-| No Dependabot | Removed 9 Nov 2026: no runtime dependencies, dev dependencies only (commit 36c7ba4) | David | Re-check if dependencies grow |
-| `ci.yml` runs on every push to `main` and every pull request, with no path filter or concurrency cancel | Existing setup | David | Add path filters and cancel-in-progress |
+| 14-day dependency wait skipped for `wrangler` 4.171.0 (released 3 Dec 2026, taken 4 Dec) | Security fix: the first release that carries patched `ws` and `undici` | David | Nothing to do after 17 Dec 2026; remove this row then |
+| `ci.yml` has no path filter | The checks read the Markdown, and a check that branch protection requires must report on every pull request | David | None |
 
 ## Learning log
 - 2026-11-24: DON'T run a bare `wrangler deploy` in this folder. DO use `npm run deploy:productscope`, because the default login is another account.
+- 2026-12-04: Dependabot (removed 9 Nov, commit 36c7ba4) is back, monthly and grouped with a 14-day wait, because the standard asks for it in every repo and development tools had high alerts.
 
 ---
 

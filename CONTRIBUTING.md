@@ -11,7 +11,7 @@ Thank you for helping. Bug fixes, accessibility fixes, documentation improvement
 
 ## Set up
 
-You need Node 20 or later.
+You need Node 22.12 or later.
 
 ```
 npm install
@@ -23,7 +23,7 @@ npm run dev        # http://127.0.0.1:8787, no Cloudflare login needed
 1. Branch from `main`.
 2. Make the change in `src/`. [Architecture](docs/architecture.md) explains where things are and has the steps for adding a chart.
 3. **Run `npm run docs`** if you changed a chart, an option or an example. The reference pages, the files in `toolkit/`, `llms*.txt` and the Claude skill's references are generated from the source. Commit the result with your change. Do not edit generated files by hand.
-4. **Run `npm run check`.** It checks the hand-written counts, that the generated files are current, and calls every page of the Worker. CI runs the same.
+4. **Run `npm run verify`.** It runs `npm run check` (the hand-written counts, that the generated files are current, and a call to every page of the Worker), bundles the Worker without deploying and audits the dependencies. CI runs the same.
 5. Look at it in the browser at `npm run dev`: keyboard (Tab, arrow keys, Home, End, Escape), the empty and one-point states, the dark theme and a narrow width of about 375px. Check the console is clean.
 6. Add a line to `CHANGELOG.md` under **Unreleased**.
 7. Open a pull request using the template.

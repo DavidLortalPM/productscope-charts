@@ -1,0 +1,27 @@
+# Version updates: monthly, grouped, at most two open pull requests per ecosystem,
+# each release held for 14 days. Security updates are a repository setting; they are
+# not grouped, delayed or limited by this file. Nothing merges or deploys by itself.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 2
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns: ['*']
